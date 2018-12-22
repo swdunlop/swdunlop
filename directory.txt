@@ -1,0 +1,11 @@
+.
+./archetypes
+./archetypes/default.md
+./content
+./README.md
+./layouts
+./static
+./config.toml
+./data
+./directory.txt
+./themes
