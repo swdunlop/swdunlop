@@ -3,6 +3,8 @@
 ./archetypes/default.md
 ./resources
 ./content
+./content/uth
+./content/uth/a-new-hugo-site.html
 ./README.md
 ./layouts
 ./static
