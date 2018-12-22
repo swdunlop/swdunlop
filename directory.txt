@@ -6,6 +6,13 @@
 ./content/uth
 ./content/uth/a-new-hugo-site.html
 ./README.md
+./public
+./public/index.xml
+./public/tags
+./public/tags/index.xml
+./public/sitemap.xml
+./public/categories
+./public/categories/index.xml
 ./layouts
 ./static
 ./config.toml
