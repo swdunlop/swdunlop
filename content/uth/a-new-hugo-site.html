@@ -1,6 +1,106 @@
 ---
-title: "A New Hugo Site"
-date: 2018-12-22T11:55:25-08:00
+title: "Under the Hood: Hugo"
+date: 2018-12-22T11:34:37-08:00
 draft: true
 ---
+# Under the Hood: Hugo
+
+- [Hugo](https://gohugo.io") claims to be "the world’s fastest framework for building websites."
+- People are eager to tell you how to get started quickly with Hugo, but not it works.
+  - They are in a hurry to get to an amazing looking site.
+  - I am not in a hurry.  I have a specific idea of how I want my site to look.
+- I am going to go deeper, showing you step by step what happened while creating my personal site.
+- Each step along the way, I will examine exactly what changed and try to explain what it means.
+
+## Installing Hugo
+
+- The latest version of Hugo was 0.52 when I wrote this.
+- I use Nix to install software on MacOS.
+- Nix currently has 0.50 packaged, but I want Hugo 0.52:
+  - `git clone https://github.com/nixos/nixpkgs.git ~/nixpkgs`
+  - change `0.50` to `0.52` `~/nixpkgs/pkgs/applications/misc/hugo/default.nix`
+  - `nix-env -f ~/nixpkgs -i hugo`
+
+## Hugo New Site
+
+- I will be following the [Hugo Quick Start](https://gohugo.io) guide with Hugo 0.52.
+- The quick start asks us to use "hugo new site" to create a skeleton for our new site.
+
+```
+$ hugo new site swdunlop
+```
+
+### Contents
+
+We asked Hugo to sketch out what we would need for a new site, and it did just that, laying down some empty directories and files.
+
+ - `archetypes/` -- a directory of content archetypes.
+ - `archetypes/default.md` -- the default content archtetype.
+ - `content/` -- a directory of content that Hugo will transform to build your site.
+ - `layouts/` -- a directory of templates for our site.
+ - `static/` -- a directory for verbatim content that Hugo will copy without modification.
+ - `config.toml` -- a configuration file for our site.
+ - `data/` -- TODO
+
+### The Default Archetype
+
+- What is an Archetype?
+
+```md
+---
+title: "{{ replace .Name "-" " " | title }}"
+date: {{ .Date }}
+draft: true
+---
+```
+
+### The Site Configuration
+
+```toml
+baseURL = "http://example.org/"
+languageCode = "en-us"
+title = "My New Hugo Site"
+```
+
+### What is a Layout?
+
+TODO
+
+## Hugo New Content
+
+```
+$ hugo new uth/a-new-hugo-site.html
+```
+
+- `content/uth/`
+- `content/uth/a-new-hugo-site.html`
+
+```md
+---
+title: "A New Hugo Site"
+date: 2018-12-22T12:14:10-08:00
+draft: true
+---
+```
+
+## Generating Public Content
+
+```
+$ hugo
+```
+
+- `public/`
+- `public/index.xml`
+- `public/tags/`
+- `public/tags/index.xml`
+- `public/sitemap.xml`
+- `public/categories/`
+- `public/categories/index.xml`
+
+### What Went Wrong?
+
+- We don't see any HTML files in our new site.
+- We definitely don't see our new Under the Hood article.
+
+### The Role of Layout in Hugo
 
