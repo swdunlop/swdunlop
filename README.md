@@ -10,7 +10,7 @@ and projects built with them.
 
 - [concepts](https://github.com/swdunlop/concepts): OKF concept CLI, Go packages, and agent skills for human-verified project knowledge bases
 - [githead](https://swdunlop.dev/githead/): read-only git web browser, concept viewer, MCP server, and static site exporter
-- [skytty](https://swdunlop.dev/skytty/): Android XR multi-window terminal built on libghostty, with its design kept as [concepts](https://swdunlop.dev/skytty/concepts/)
+- [skytty](https://swdunlop.dev/skytty/): Android XR multi-window terminal and [Herdr](https://herdr.dev) client.
 
 ## Go libraries
 
